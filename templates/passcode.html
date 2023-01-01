@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+
+{% block title %}Passcode for Room{% endblock %}
+
+{% block content %}
+
+<div class="position-absolute top-0 start-0 w-100 h-100" style="z-index:-1; background-color:rgb(100, 197, 200)"></div>
+<div class="form-card container d-flex flex-column justify-content-center align-items-center position-absolute top-50 start-50 translate-middle mx-auto container bg-secondary-subtle rounded w-50 p-3">
+    <h2 class="row text-center m-3">Enter the Passcode</h2>
+    <form action="/room" class="form row mb-3 w-80 ps-3 pe-3" id="login-form" method="post">
+        <input name="room" type="hidden" value="{{code}}">
+        <input class="form-control row mb-3 w-100 mx-auto" type="text" name="pass" placeholder="Enter the Passcode" required>
+        <button class="btn btn-primary w-100 row mb-3 mx-auto" type="submit">Go</button>
+    </form>
+</div>
+{% endblock %}

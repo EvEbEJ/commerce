@@ -1,0 +1,58 @@
+{% extends 'layout.html' %}
+
+{% block title %}Room{% endblock %}
+
+{% block content %}
+<h1 class="mt-5">{{room['name']}}</h1>
+<form action="/room" method="post" class="w-70p mx-auto">
+    <label for="name" class="form-label">Posting as:</label>
+    <select class="form-select mb-3" name="name" id="name">
+        <option value="Anonymous">Anonymous</option>
+        {% if user %}
+        <option value="{{user['username']}}">{{user['username']}}</option>
+        {% endif %}
+    </select>
+    <label for="text" class="form-label">Comment: </label>
+    <textarea name="text" id="text" class="form-control mb-3" rows="10"></textarea>
+    <div id="commentLength" class="form-text mb-3"></div>
+    <div class="d-grid gap-2">    
+        <button type="submit" class="btn btn-primary mb-3">Post</button>
+    </div>
+</form>
+<script>
+    const text = document.querySelector("#text");
+    const commentHelp = document.querySelector("#commentLength");
+    text.addEventListener("input", () => {
+        if(text.value.length <= 15 || text.value.replace(/[\?.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").replace(/\s+/g, ' ').trim().split(" ").length <= 4)
+        {
+            commentHelp.innerHTML = "Your comment must be more than 15 characters and at least 5 words long.";
+        }
+        else {
+            commentHelp.innerHTML = "";
+        }
+    })
+</script>
+<div id="qstn-ctr">
+    <ul class="m-0 p-0">
+        {% for comment in comments %}
+        <li class="m-0 p-0">
+            <div class="qstn bg-secondary-subtle rounded mx-auto p-5 w-70p" id="{{comment['id']}}">
+                <div class="row mb-3">
+                    <span class="username">
+                        {% if comment["username"]%}
+                            {{comment["username"]}}
+                        {% else %}
+                            Anonymous
+                        {% endif %}
+                    </span>
+                    <span class="timestamp">{{comment["time"]}}</span>
+                </div>
+                <div class="row mb-10">
+                    <span>{{comment["content"]}}</span>
+                </div>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

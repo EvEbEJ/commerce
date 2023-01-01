@@ -1,0 +1,73 @@
+{% extends 'layout.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="position-absolute top-0 start-0 w-100 h-100" style="z-index:-1; background-color:rgb(100, 197, 200)"></div>
+<div class="form-card container d-flex flex-column justify-content-center align-items-center position-absolute top-50 start-50 translate-middle mx-auto container bg-secondary-subtle rounded w-50 p-3">
+    <h2 class="row text-center m-3">Register For a Free Account</h2>
+    {% if error %}
+        <span id="error" class="row alert alert-danger w-auto">{{error}}</span>
+    {% endif %}
+    <span id="error" class="row alert alert-danger w-auto" style="display:none;"></span>
+    <form action="/register" class="form row mb-3 w-80 ps-3 pe-3" id="register-form" method="post">
+        <input class="form-control row mb-3 w-100 mx-auto" type="text" name="username" id="username" placeholder="Username" required>
+        <input class="form-control row mb-3 w-100 mx-auto" type="password" name="password" id="password" placeholder="Password" required>
+        <input class="form-control row mb-3 w-100 mx-auto" type="password" name="confirm" id="confirm" placeholder="Confirm Password" required>
+        <button class="btn btn-primary w-100 row mb-3 mx-auto" type="submit">Submit</button>
+    </form>
+    <p>Already a member? <a href="/login">Log in</a></p>
+</div>
+<script>
+    const span = document.querySelector("#error");
+    const form = document.querySelector("#register-form");
+    const user = document.querySelector("#username");
+    const pwd = document.querySelector("#password");
+    const con = document.querySelector("#confirm");
+    var valid_username = false;
+    function validateForm() {
+        if (user.value === "" || pwd.value === "" || con.value ==="")
+        {
+            event.preventDefault();
+            window.location.href = window.location.href.split("?")[0] + "?error=Please fill out all the fields.";
+        } else if (pwd.value != con.value)
+        {
+            event.preventDefault();
+            window.location.href = window.location.href.split("?")[0] + "?error=Passwords don\'t match!"
+        } else if (!user.value.match(/^[0-9a-zA-Z]+$/))
+        {
+            event.preventDefault();
+            window.location.href = window.location.href.split("?")[0] + "?error=Please enter a username with only alphabetical and/or numeric characters."
+        } else if (!valid_username)
+        {
+            event.preventDefault();
+            window.location.href = window.location.href.split("?")[0] + "?error=Username already in use!"
+        }
+    }
+    form.onsubmit = function() {
+        return validateForm()
+    }
+</script>
+<script>
+    const errorBox = document.querySelector("#error");
+    user.addEventListener('input', async function() {
+        let response = await fetch('/haystack?q=' + user.value);
+        let results = await response.json();
+        if (!user.value.match(/^[0-9a-zA-Z]+$/))
+        {
+            errorBox.innerHTML = "Please enter a username with only alphabetical and/or numeric characters.";
+            errorBox.style.display = "block";
+            valid_username = false;
+        } else if(results.length == 0)
+        {
+            errorBox.innerHTML = "";
+            errorBox.style.display = "none";
+            valid_username = true;
+        } else if(results.length != 0) {
+            errorBox.innerHTML = "Username already taken. Please choose a different one.";
+            errorBox.style.display = "block";
+            valid_username = false;
+        }
+    })
+</script>
+{% endblock %}
