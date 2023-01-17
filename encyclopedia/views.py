@@ -49,7 +49,6 @@ def new_page(request):
 def edit_page(request, title):
     if request.method == 'GET':
         content = util.get_entry(title)
-        print(content)
         if title.lower() not in (entry.lower() for entry in util.list_entries()) or not title or not content:
             return HttpResponseRedirect(reverse("new page"))
         return render(request, "encyclopedia/edit.html", {
@@ -58,7 +57,6 @@ def edit_page(request, title):
         })
     else:
         content = bytes(request.POST["content"], "utf8")
-        print(content)
         if title.lower() not in (entry.lower() for entry in util.list_entries()) or not title or not content:
             return HttpResponseRedirect(reverse("new page"))
         else:
