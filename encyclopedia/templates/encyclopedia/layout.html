@@ -12,17 +12,18 @@
         <div class="row">
             <div class="sidebar col-lg-2 col-md-3">
                 <h2>Wiki</h2>
-                <form>
+                <form action="{% url 'search' %}" method="get" class="searchbar">
                     <input class="search" type="text" name="q" placeholder="Search Encyclopedia">
+                    <button class="search-btn" type="submit">Go</button>
                 </form>
                 <div>
                     <a href="{% url 'index' %}">Home</a>
                 </div>
                 <div>
-                    Create New Page
+                    <a href="{% url 'new page' %}">Create New Page</a>
                 </div>
                 <div>
-                    Random Page
+                    <a href="{% url 'random page' %}">Random Page</a>
                 </div>
                 {% block nav %}
                 {% endblock %}

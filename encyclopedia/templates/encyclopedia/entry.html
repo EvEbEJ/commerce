@@ -1,0 +1,22 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+{% if content %}
+    {{ title }}
+{% else %}
+    Not Found
+{% endif %}
+{% endblock %}
+
+{% block body %}
+{% if content %}
+    <a href="{% url 'edit page' title %}">Edit</a>
+    <br>
+    {% autoescape off %}
+        {{ content }}
+    {% endautoescape %}
+{% else %}
+    <h1>Not Found</h1>
+    <p>The requested entry was not found!</p>
+{% endif %}
+{% endblock %}
