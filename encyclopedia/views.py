@@ -13,9 +13,13 @@ def index(request):
     })
 
 def entry(request, title):
+    try:
+        content = md2.markdown(util.get_entry(title))
+    except:
+        content = None
     return render(request, "encyclopedia/entry.html", {
         "title": title,
-        "content": md2.markdown(util.get_entry(title))
+        "content": content
     })
 
 def search(request):
