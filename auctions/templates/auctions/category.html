@@ -1,0 +1,45 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <a href="{% url 'categories-index' %}">All Categories</a>
+    <h2>{{ category.1 }}</h2>
+
+    <ul class="list-unstyled">
+        {% for listing in listings %}
+            <a href="{% url 'listing' listing.id %}" class="link-unstyled">
+                <li class="listing-li">
+                    {% if listing.image %}
+                        <div class="listing-img-ctr">
+                            <img src="{{ listing.image }}" alt="{{ listing.name }}">
+                        </div>
+                    {% endif %}
+                    <div>
+                        <h1>{{ listing.name }}</h1>
+                        <strong>${{ listing.price|floatformat:2 }}</strong>
+                        <p>{{ listing.description }}</p>
+                    </div>
+                    {% if listing.category %}
+                        <div class="listing-category-div">
+                            {{ listing.get_category_display }}
+                        </div>
+                    {% endif %}
+                </li>
+            </a>
+        {% endfor %}
+    </ul>
+    <script>
+        document.querySelectorAll(".listing-img-ctr img").forEach(img => {
+            img.onload = function () {
+                if (img.clientWidth > img.clientHeight) 
+                {
+                    img.style.width = "auto";
+                    img.style.height = "100%";
+                } else {
+                    img.style.width = "100%"
+                    img.style.height = "auto";
+                }
+            }
+        })
+    </script>
+
+{% endblock %}

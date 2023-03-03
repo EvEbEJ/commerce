@@ -1,0 +1,51 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Active Listings</h2>
+
+    <ul class="list-unstyled">
+    {% for listing in listings %}
+        <li class="listing-li" onclick="linkListing('{% url 'listing' listing.id %}')">
+            {% if not listing.active %}
+                <div id="white-cover"></div>
+            {% endif %}
+            {% if listing.image %}
+                <div class="listing-img-ctr">
+                    <img src="{{ listing.image }}" alt="{{ listing.name }}">
+                </div>
+            {% endif %}
+            <div>
+                <h1>{{ listing.name }}</h1>
+                <strong>${{ listing.price|floatformat:2 }}</strong>
+                <p>{{ listing.description }}</p>
+            </div>
+            {% if listing.category %}
+                <div class="listing-category-div">
+                    <a href="{% url 'category' listing.category %}" class="link-unstyled">
+                        {{ listing.get_category_display }}
+                    </a>
+                </div>
+            {% endif %}
+        </li>
+    {% endfor %}
+    </ul>
+    <script>
+        function linkListing(path) {
+            document.location.href = path.replace(/^\//, "");
+        }
+    </script>
+    <script>
+        document.querySelectorAll(".listing-img-ctr img").forEach(img => {
+            img.onload = function () {
+                if (img.clientWidth > img.clientHeight) 
+                {
+                    img.style.width = "auto";
+                    img.style.height = "100%";
+                } else {
+                    img.style.width = "100%"
+                    img.style.height = "auto";
+                }
+            }
+        })
+    </script>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <div class="listing-pg">
+        {% if listing.image %}
+            <div class="listing-img-ctr-pg">
+                <img src="{{ listing.image }}" alt="{{ listing.name }}">
+            </div>
+        {% endif %}
+        <div class="listing-about-pg d-grid col-6 mx-auto">
+            <h1 class="gy-5">{{ listing.name }}</h1>
+            {% if listing.category %}
+                <div class="listing-category-div-pg">
+                    {{ listing.get_category_display }}
+                </div>
+            {% endif %}
+            <strong class="mb-3">${{ listing.price|floatformat:2 }}</strong>
+            
+            {% if message %}
+                <div class="alert alert-danger" role="alert">
+                    {{ message }}
+                </div>
+            {% endif %}
+            {% if listing.active and user.is_authenticated %}
+                {% if seller %}
+                    <form action="{% url 'listing' listing.id %}" class="form d-grid gap-2 d-md-bloc" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="close" value="active">
+                        <div class="form-group col-12">
+                            <button class="btn btn-danger mb-2 col-12">Close</button>
+                        </div>
+                    </form>
+                {% else %}
+                
+                    {% if highest_bidder %}
+                        <div class="alert alert-info" role="alert">
+                            You have the highest bid.
+                        </div>
+                    {% endif %}
+                    <form action="{% url 'listing' listing.id %}" class="form d-grid gap-2 d-md-bloc" method="post">
+                        {% csrf_token %}
+                        <div class="input-group mb-3 col-12">
+                            <span class="input-group-text">$</span>
+                            <input class="form-control" name="price" type="number" step="any" min="{{listing.price|floatformat:2}}" placeholder="Amount:" required>
+                        </div>
+                        <div class="form-group col-12">
+                            <button class="btn btn-primary mb-2 col-12" type="submit">Place a Bid</button>
+                        </div>
+                    </form>
+                    <form action="{% url 'watchlist'%}" class="form d-grid gap-2 d-md-bloc" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="id" value="{{ listing.id }}">
+                        <div class="form-group col-12">
+                            <button class="btn btn-secondary mb-2 col-12">Watch</button>
+                        </div>
+                    </form>
+                {% endif %}
+            {% elif not listing.active %}
+                <div class="alert alert-secondary" role="alert">
+                    This listing is closed.
+                </div>
+                {% if highest_bidder %}
+                    <div class="alert alert-success" role="alert">
+                        You won this bid!
+                    </div>
+                {% endif %}
+            {% endif %}
+            <p class="pt-10"><strong>Description:</strong> {{ listing.description }}</p>
+            {% if user.is_authenticated %}
+                <form action="{% url 'listing' listing.id %}" class="form d-grid gap-2 d-md-bloc" method="post">
+                    {% csrf_token %}
+                    <textarea name="comment"></textarea>
+                    <div class="form-group col-12">
+                        <button class="btn btn-primary mb-2 col-12" type="submit">Post Comment</button>
+                    </div>
+                </form>
+            {% endif %}
+            <h2>Comments</h2>
+            <ul class="list-unstyled">
+                {% for comment in comments %}
+                    <li>
+                        <div class="alert alert-dark" role="alert">
+                            <span class="fs-5"><strong>{{comment.user}}</strong></span>
+                            <span class="fs-6">{{comment.time}}</span>
+                            <br>
+                            <p class="fs-6">{{ comment.text }}</p>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+{% endblock %}
