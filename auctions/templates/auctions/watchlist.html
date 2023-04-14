@@ -16,6 +16,11 @@
                 <strong>${{ listing.price|floatformat:2 }}</strong>
                 <p>{{ listing.description }}</p>
             </div>
+            <form action="{% url 'watchlist' %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="r-id" value="{{ listing.id }}">
+                <button class="remove btn btn-danger" style="position:absolute; left:0; bottom:0px;" type="submit">Remove</button>
+            </form>
             {% if listing.category %}
                 <div class="listing-category-div">
                     <a href="{% url 'category' listing.category %}" class="link-unstyled">

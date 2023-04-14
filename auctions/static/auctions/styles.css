@@ -96,3 +96,9 @@ body {
     height: 100%;
     background-color: #aaad;
 }
+
+.remove {
+    position:absolute;
+    left:0; 
+    bottom:0px;
+}

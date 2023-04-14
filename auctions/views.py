@@ -62,6 +62,11 @@ def watchlist(request):
             watchlist = get_object_or_404(Watchlist, user=request.user)
             watchlist.listings.add(listing)
             watchlist.save()
+        elif "r-id" in request.POST.keys():
+            listing = get_object_or_404(Listing, id=request.POST["r-id"])
+            watchlist = get_object_or_404(Watchlist, user=request.user)
+            watchlist.listings.remove(listing)
+            watchlist.save()
         return HttpResponseRedirect(reverse("watchlist"))
     else:
         watchlist = get_object_or_404(Watchlist, user=request.user)
